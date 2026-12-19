@@ -3,18 +3,18 @@
 -r requirements.txt
 
 # Testing framework
-pytest==8.4.2
-pytest-cov==7.0.0
-pytest-mock==3.15.1
-pytest-asyncio==1.2.0
-pytest-xdist==3.8.0
+pytest==9.0.3
+pytest-cov==7.1.0
+pytest-mock==3.17.0
+pytest-asyncio==1.5.0
+pytest-xdist==3.9.0
 pytest-timeout==2.4.0
 
 # AWS service mocking
 moto[all]==5.1.15
 
 # Code quality and formatting
-black==25.9.0
+black==26.10.1
 isort==6.1.0
 flake8==7.3.0
 mypy==1.18.2
@@ -33,14 +33,14 @@ sphinx-rtd-theme==3.0.2
 # Development utilities
 ipython==8.18.1
 jupyter==1.0.0
-notebook==7.0.6
+notebook==7.5.6
 
 # Performance testing
 psutil==7.0.0
 memory-profiler==0.61.0
 
 # HTTP testing
-requests==2.32.5
+requests==2.33.0
 httpx==0.28.1
 
 # Data analysis (for testing)
