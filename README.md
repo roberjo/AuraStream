@@ -5,7 +5,7 @@
 [![Build Status](https://github.com/your-org/aurastream/workflows/Test%20Suite/badge.svg)](https://github.com/your-org/aurastream/actions)
 [![Coverage](https://codecov.io/gh/your-org/aurastream/branch/main/graph/badge.svg)](https://codecov.io/gh/your-org/aurastream)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
 AuraStream is a serverless sentiment analysis platform built on AWS that provides a unified API for both real-time and batch sentiment analysis. Designed for enterprise use with built-in PII protection, intelligent caching, and comprehensive monitoring.
 
@@ -261,7 +261,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.9'
+          python-version: '3.11'
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Run tests with coverage

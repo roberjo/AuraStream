@@ -146,7 +146,7 @@ resource "aws_lambda_function" "sync_handler" {
   role            = aws_iam_role.lambda_role.arn
   handler         = "handlers.sync_handler.lambda_handler"
   source_code_hash = data.archive_file.sync_handler_zip.output_base64sha256
-  runtime         = "python3.9"
+  runtime         = "python3.11"
   timeout         = 30
   memory_size     = 512
   
@@ -168,7 +168,7 @@ resource "aws_lambda_function" "async_handler" {
   role            = aws_iam_role.lambda_role.arn
   handler         = "handlers.async_handler.lambda_handler"
   source_code_hash = data.archive_file.async_handler_zip.output_base64sha256
-  runtime         = "python3.9"
+  runtime         = "python3.11"
   timeout         = 30
   memory_size     = 512
   
@@ -191,7 +191,7 @@ resource "aws_lambda_function" "status_handler" {
   role            = aws_iam_role.lambda_role.arn
   handler         = "handlers.status_handler.lambda_handler"
   source_code_hash = data.archive_file.status_handler_zip.output_base64sha256
-  runtime         = "python3.9"
+  runtime         = "python3.11"
   timeout         = 30
   memory_size     = 512
   
@@ -212,7 +212,7 @@ resource "aws_lambda_function" "health_handler" {
   role            = aws_iam_role.lambda_role.arn
   handler         = "handlers.health_handler.lambda_handler"
   source_code_hash = data.archive_file.health_handler_zip.output_base64sha256
-  runtime         = "python3.9"
+  runtime         = "python3.11"
   timeout         = 30
   memory_size     = 512
   

@@ -69,7 +69,7 @@ resource "aws_lambda_function" "sync_handler" {
   role            = aws_iam_role.lambda_role.arn
   handler         = "handlers.sync_handler.lambda_handler"
   source_code_hash = data.archive_file.sync_handler_zip.output_base64sha256
-  runtime         = "python3.9"
+  runtime         = "python3.11"
   timeout         = var.lambda_timeout
   memory_size     = var.lambda_memory_size
   
@@ -95,7 +95,7 @@ resource "aws_lambda_function" "async_handler" {
   role            = aws_iam_role.lambda_role.arn
   handler         = "handlers.async_handler.lambda_handler"
   source_code_hash = data.archive_file.async_handler_zip.output_base64sha256
-  runtime         = "python3.9"
+  runtime         = "python3.11"
   timeout         = var.lambda_timeout
   memory_size     = var.lambda_memory_size
   
@@ -122,7 +122,7 @@ resource "aws_lambda_function" "status_handler" {
   role            = aws_iam_role.lambda_role.arn
   handler         = "handlers.status_handler.lambda_handler"
   source_code_hash = data.archive_file.status_handler_zip.output_base64sha256
-  runtime         = "python3.9"
+  runtime         = "python3.11"
   timeout         = var.lambda_timeout
   memory_size     = var.lambda_memory_size
   
@@ -147,7 +147,7 @@ resource "aws_lambda_function" "health_handler" {
   role            = aws_iam_role.lambda_role.arn
   handler         = "handlers.health_handler.lambda_handler"
   source_code_hash = data.archive_file.health_handler_zip.output_base64sha256
-  runtime         = "python3.9"
+  runtime         = "python3.11"
   timeout         = var.lambda_timeout
   memory_size     = var.lambda_memory_size
   
@@ -171,7 +171,7 @@ resource "aws_lambda_function" "process_document" {
   role            = aws_iam_role.lambda_role.arn
   handler         = "handlers.process_document_handler.lambda_handler"
   source_code_hash = data.archive_file.process_document_handler_zip.output_base64sha256
-  runtime         = "python3.9"
+  runtime         = "python3.11"
   timeout         = var.lambda_timeout
   memory_size     = var.lambda_memory_size
   
@@ -197,7 +197,7 @@ resource "aws_lambda_function" "update_job_status" {
   role            = aws_iam_role.lambda_role.arn
   handler         = "handlers.update_job_status_handler.lambda_handler"
   source_code_hash = data.archive_file.update_job_status_handler_zip.output_base64sha256
-  runtime         = "python3.9"
+  runtime         = "python3.11"
   timeout         = var.lambda_timeout
   memory_size     = var.lambda_memory_size
   

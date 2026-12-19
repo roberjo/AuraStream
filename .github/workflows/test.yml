@@ -13,7 +13,6 @@ on:
         default: '3.10'
         type: choice
         options:
-          - '3.9'
           - '3.10'
           - '3.11'
 
@@ -22,15 +21,15 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.9', '3.10', '3.11']
+        python-version: ['3.10', '3.11']
     
     steps:
     - uses: actions/checkout@v5
     
     - name: Validate Python version
       run: |
-        if [[ "${{ matrix.python-version }}" != "3.9" && "${{ matrix.python-version }}" != "3.10" && "${{ matrix.python-version }}" != "3.11" ]]; then
-          echo "Error: Invalid Python version ${{ matrix.python-version }}. Supported versions are 3.9, 3.10, 3.11"
+        if [[ "${{ matrix.python-version }}" != "3.10" && "${{ matrix.python-version }}" != "3.11" ]]; then
+          echo "Error: Invalid Python version ${{ matrix.python-version }}. Supported versions are 3.10, 3.11"
           exit 1
         fi
         echo "Using Python version: ${{ matrix.python-version }}"
@@ -92,7 +91,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v6
       with:
-        python-version: '3.9'
+        python-version: '3.11'
     
     - name: Install dependencies
       run: |
@@ -125,7 +124,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v6
       with:
-        python-version: '3.9'
+        python-version: '3.11'
     
     - name: Install AWS SAM CLI
       run: |
