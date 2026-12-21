@@ -35,7 +35,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y unzip
           # Install tfsec
-          curl -L "$(curl -s https://api.github.com/repos/aquasecurity/tfsec/releases/latest | grep -o -E "https://.+?tfsec-linux-amd64" | head -n1)" -o tfsec
+          curl -fsSL "https://github.com/aquasecurity/tfsec/releases/latest/download/tfsec-linux-amd64" -o tfsec
           chmod +x tfsec
           sudo mv tfsec /usr/local/bin/
 
