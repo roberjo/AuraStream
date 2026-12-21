@@ -6,7 +6,7 @@
 -r requirements.in
 
 # Testing framework
-pytest>=7.4.0,<9.0.0
+pytest>=9.2.0,<10.0.0
 pytest-cov>=4.1.0,<8.0.0
 pytest-mock>=3.12.0,<4.0.0
 pytest-asyncio>=0.21.0,<2.0.0
@@ -14,7 +14,7 @@ pytest-xdist>=3.5.0,<4.0.0
 pytest-timeout>=2.2.0,<3.0.0
 
 # AWS service mocking
-moto[all]>=5.0.0,<6.0.0
+moto[all]>=5.2.7,<6.0.0
 
 # Code quality and formatting
 black>=23.11.0,<26.0.0
