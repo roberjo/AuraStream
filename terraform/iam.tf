@@ -1,7 +1,7 @@
 # Lambda execution role
 resource "aws_iam_role" "lambda_role" {
   name = "${local.name_prefix}-lambda-role"
-  
+
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -14,7 +14,7 @@ resource "aws_iam_role" "lambda_role" {
       }
     ]
   })
-  
+
   tags = local.common_tags
 }
 
@@ -35,7 +35,7 @@ resource "aws_iam_role_policy_attachment" "lambda_xray" {
 resource "aws_iam_role_policy" "lambda_comprehend" {
   name = "${local.name_prefix}-lambda-comprehend"
   role = aws_iam_role.lambda_role.id
-  
+
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -57,7 +57,7 @@ resource "aws_iam_role_policy" "lambda_comprehend" {
 resource "aws_iam_role_policy" "lambda_dynamodb" {
   name = "${local.name_prefix}-lambda-dynamodb"
   role = aws_iam_role.lambda_role.id
-  
+
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -84,7 +84,7 @@ resource "aws_iam_role_policy" "lambda_dynamodb" {
 resource "aws_iam_role_policy" "lambda_s3" {
   name = "${local.name_prefix}-lambda-s3"
   role = aws_iam_role.lambda_role.id
-  
+
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -105,7 +105,7 @@ resource "aws_iam_role_policy" "lambda_s3" {
 resource "aws_iam_role_policy" "lambda_stepfunctions" {
   name = "${local.name_prefix}-lambda-stepfunctions"
   role = aws_iam_role.lambda_role.id
-  
+
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -124,7 +124,7 @@ resource "aws_iam_role_policy" "lambda_stepfunctions" {
 resource "aws_iam_role_policy" "lambda_cloudwatch" {
   name = "${local.name_prefix}-lambda-cloudwatch"
   role = aws_iam_role.lambda_role.id
-  
+
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -145,7 +145,7 @@ resource "aws_iam_role_policy" "lambda_cloudwatch" {
 # Step Functions execution role
 resource "aws_iam_role" "step_function_role" {
   name = "${local.name_prefix}-step-function-role"
-  
+
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -158,7 +158,7 @@ resource "aws_iam_role" "step_function_role" {
       }
     ]
   })
-  
+
   tags = local.common_tags
 }
 
@@ -166,7 +166,7 @@ resource "aws_iam_role" "step_function_role" {
 resource "aws_iam_role_policy" "step_function_lambda" {
   name = "${local.name_prefix}-step-function-lambda"
   role = aws_iam_role.step_function_role.id
-  
+
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -187,7 +187,7 @@ resource "aws_iam_role_policy" "step_function_lambda" {
 # Comprehend service role
 resource "aws_iam_role" "comprehend_role" {
   name = "${local.name_prefix}-comprehend-role"
-  
+
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -200,7 +200,7 @@ resource "aws_iam_role" "comprehend_role" {
       }
     ]
   })
-  
+
   tags = local.common_tags
 }
 
@@ -213,7 +213,7 @@ resource "aws_iam_role_policy_attachment" "comprehend_s3" {
 # API Gateway CloudWatch role
 resource "aws_iam_role" "api_gateway_cloudwatch" {
   name = "${local.name_prefix}-api-gateway-cloudwatch"
-  
+
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -226,7 +226,7 @@ resource "aws_iam_role" "api_gateway_cloudwatch" {
       }
     ]
   })
-  
+
   tags = local.common_tags
 }
 

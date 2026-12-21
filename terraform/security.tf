@@ -114,7 +114,7 @@ resource "aws_wafv2_web_acl_association" "api_gateway" {
 
 # CloudTrail
 resource "aws_cloudtrail" "main" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count                         = var.enable_security_monitoring ? 1 : 0
   name                          = "${local.name_prefix}-cloudtrail"
   s3_bucket_name                = aws_s3_bucket.cloudtrail[0].id
   include_global_service_events = true
@@ -122,8 +122,8 @@ resource "aws_cloudtrail" "main" {
   enable_logging                = true
 
   event_selector {
-    read_write_type                 = "All"
-    include_management_events       = true
+    read_write_type           = "All"
+    include_management_events = true
     data_resource {
       type   = "AWS::S3::Object"
       values = ["${aws_s3_bucket.documents.arn}/*"]
@@ -131,8 +131,8 @@ resource "aws_cloudtrail" "main" {
   }
 
   event_selector {
-    read_write_type                 = "All"
-    include_management_events       = true
+    read_write_type           = "All"
+    include_management_events = true
     data_resource {
       type   = "AWS::DynamoDB::Table"
       values = [aws_dynamodb_table.sentiment_cache.arn, aws_dynamodb_table.job_results.arn]
@@ -144,14 +144,14 @@ resource "aws_cloudtrail" "main" {
 
 # S3 Bucket for CloudTrail
 resource "aws_s3_bucket" "cloudtrail" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count  = var.enable_security_monitoring ? 1 : 0
   bucket = "${local.name_prefix}-cloudtrail-${data.aws_caller_identity.current.account_id}"
-  
+
   tags = local.common_tags
 }
 
 resource "aws_s3_bucket_versioning" "cloudtrail" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count  = var.enable_security_monitoring ? 1 : 0
   bucket = aws_s3_bucket.cloudtrail[0].id
   versioning_configuration {
     status = "Enabled"
@@ -159,9 +159,9 @@ resource "aws_s3_bucket_versioning" "cloudtrail" {
 }
 
 resource "aws_s3_bucket_encryption" "cloudtrail" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count  = var.enable_security_monitoring ? 1 : 0
   bucket = aws_s3_bucket.cloudtrail[0].id
-  
+
   server_side_encryption_configuration {
     rule {
       apply_server_side_encryption_by_default {
@@ -172,9 +172,9 @@ resource "aws_s3_bucket_encryption" "cloudtrail" {
 }
 
 resource "aws_s3_bucket_public_access_block" "cloudtrail" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count  = var.enable_security_monitoring ? 1 : 0
   bucket = aws_s3_bucket.cloudtrail[0].id
-  
+
   block_public_acls       = true
   block_public_policy     = true
   ignore_public_acls      = true
@@ -182,7 +182,7 @@ resource "aws_s3_bucket_public_access_block" "cloudtrail" {
 }
 
 resource "aws_s3_bucket_policy" "cloudtrail" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count  = var.enable_security_monitoring ? 1 : 0
   bucket = aws_s3_bucket.cloudtrail[0].id
 
   policy = jsonencode({
@@ -217,7 +217,7 @@ resource "aws_s3_bucket_policy" "cloudtrail" {
 
 # KMS Key for encryption
 resource "aws_kms_key" "main" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count                   = var.enable_security_monitoring ? 1 : 0
   description             = "KMS key for AuraStream encryption"
   deletion_window_in_days = 7
   enable_key_rotation     = true
@@ -226,14 +226,14 @@ resource "aws_kms_key" "main" {
 }
 
 resource "aws_kms_alias" "main" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count         = var.enable_security_monitoring ? 1 : 0
   name          = "alias/${local.name_prefix}-key"
   target_key_id = aws_kms_key.main[0].key_id
 }
 
 # Security Group for VPC endpoints (if needed)
 resource "aws_security_group" "vpc_endpoints" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count       = var.enable_security_monitoring ? 1 : 0
   name        = "${local.name_prefix}-vpc-endpoints"
   description = "Security group for VPC endpoints"
   vpc_id      = data.aws_vpc.main[0].id
@@ -257,13 +257,13 @@ resource "aws_security_group" "vpc_endpoints" {
 
 # VPC Data Source (if VPC is used)
 data "aws_vpc" "main" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count   = var.enable_security_monitoring ? 1 : 0
   default = true
 }
 
 # GuardDuty (if enabled)
 resource "aws_guardduty_detector" "main" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count  = var.enable_security_monitoring ? 1 : 0
   enable = true
 
   tags = local.common_tags
@@ -272,7 +272,7 @@ resource "aws_guardduty_detector" "main" {
 # Config Rule for compliance
 resource "aws_config_config_rule" "dynamodb_encryption" {
   count = var.enable_security_monitoring ? 1 : 0
-  name = "${local.name_prefix}-dynamodb-encryption"
+  name  = "${local.name_prefix}-dynamodb-encryption"
 
   source {
     owner             = "AWS"
@@ -283,7 +283,7 @@ resource "aws_config_config_rule" "dynamodb_encryption" {
 }
 
 resource "aws_config_configuration_recorder" "main" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count    = var.enable_security_monitoring ? 1 : 0
   name     = "${local.name_prefix}-config-recorder"
   role_arn = aws_iam_role.config_role[0].arn
 
@@ -295,7 +295,7 @@ resource "aws_config_configuration_recorder" "main" {
 
 resource "aws_iam_role" "config_role" {
   count = var.enable_security_monitoring ? 1 : 0
-  name = "${local.name_prefix}-config-role"
+  name  = "${local.name_prefix}-config-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -314,14 +314,14 @@ resource "aws_iam_role" "config_role" {
 }
 
 resource "aws_iam_role_policy_attachment" "config_role" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count      = var.enable_security_monitoring ? 1 : 0
   role       = aws_iam_role.config_role[0].name
   policy_arn = "arn:aws:iam::aws:policy/service-role/ConfigRole"
 }
 
 # Security monitoring alarms
 resource "aws_cloudwatch_metric_alarm" "waf_blocked_requests" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count               = var.enable_security_monitoring ? 1 : 0
   alarm_name          = "${local.name_prefix}-waf-blocked-requests"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "2"
@@ -331,19 +331,19 @@ resource "aws_cloudwatch_metric_alarm" "waf_blocked_requests" {
   statistic           = "Sum"
   threshold           = "100"
   alarm_description   = "This metric monitors WAF blocked requests"
-  
+
   dimensions = {
     WebACL = aws_wafv2_web_acl.main[0].name
     Region = var.aws_region
   }
-  
+
   alarm_actions = [aws_sns_topic.alerts.arn]
-  
+
   tags = local.common_tags
 }
 
 resource "aws_cloudwatch_metric_alarm" "unauthorized_api_calls" {
-  count = var.enable_security_monitoring ? 1 : 0
+  count               = var.enable_security_monitoring ? 1 : 0
   alarm_name          = "${local.name_prefix}-unauthorized-api-calls"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "1"
@@ -353,8 +353,8 @@ resource "aws_cloudwatch_metric_alarm" "unauthorized_api_calls" {
   statistic           = "Sum"
   threshold           = "10"
   alarm_description   = "This metric monitors unauthorized API calls"
-  
+
   alarm_actions = [aws_sns_topic.alerts.arn]
-  
+
   tags = local.common_tags
 }
