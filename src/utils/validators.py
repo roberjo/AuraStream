@@ -106,10 +106,7 @@ class InputValidator:
             return False
 
         # API key should be alphanumeric and 32-64 characters
-        if not re.match(r"^[a-zA-Z0-9]{32,64}$", api_key):
-            return False
-
-        return True
+        return bool(re.match(r"^[a-zA-Z0-9]{32,64}$", api_key))
 
     @classmethod
     def validate_language_code(cls, language_code: object) -> bool:
@@ -126,10 +123,7 @@ class InputValidator:
             return False
 
         # Language code should be 2-3 characters
-        if not re.match(r"^[a-z]{2,3}$", language_code.lower()):
-            return False
-
-        return True
+        return bool(re.match(r"^[a-z]{2,3}$", language_code.lower()))
 
     @classmethod
     def validate_job_id(cls, job_id: object) -> bool:
@@ -147,7 +141,4 @@ class InputValidator:
 
         # Job ID should be UUID format
         uuid_pattern = r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
-        if not re.match(uuid_pattern, job_id.lower()):
-            return False
-
-        return True
+        return bool(re.match(uuid_pattern, job_id.lower()))
