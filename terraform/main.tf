@@ -10,7 +10,7 @@ locals {
     ManagedBy   = "Terraform"
     Repository  = "https://github.com/your-org/aurastream"
   }
-  
+
   name_prefix = "aurastream-${var.environment}"
 }
 
@@ -18,11 +18,11 @@ locals {
 resource "aws_api_gateway_rest_api" "main" {
   name        = "${local.name_prefix}-api"
   description = "AuraStream Sentiment Analysis API"
-  
+
   endpoint_configuration {
     types = ["REGIONAL"]
   }
-  
+
   tags = local.common_tags
 }
 
@@ -66,153 +66,153 @@ resource "aws_api_gateway_resource" "health" {
 resource "aws_lambda_function" "sync_handler" {
   filename         = "../dist/sync_handler.zip"
   function_name    = "${local.name_prefix}-sync-handler"
-  role            = aws_iam_role.lambda_role.arn
-  handler         = "handlers.sync_handler.lambda_handler"
+  role             = aws_iam_role.lambda_role.arn
+  handler          = "handlers.sync_handler.lambda_handler"
   source_code_hash = data.archive_file.sync_handler_zip.output_base64sha256
-  runtime         = "python3.11"
-  timeout         = var.lambda_timeout
-  memory_size     = var.lambda_memory_size
-  
+  runtime          = "python3.11"
+  timeout          = var.lambda_timeout
+  memory_size      = var.lambda_memory_size
+
   environment {
     variables = {
       SENTIMENT_CACHE_TABLE = aws_dynamodb_table.sentiment_cache.name
       COMPREHEND_ROLE_ARN   = aws_iam_role.comprehend_role.arn
-      ENVIRONMENT          = var.environment
-      LOG_LEVEL           = var.log_level
+      ENVIRONMENT           = var.environment
+      LOG_LEVEL             = var.log_level
     }
   }
-  
+
   tracing_config {
     mode = var.enable_xray ? "Active" : "PassThrough"
   }
-  
+
   tags = local.common_tags
 }
 
 resource "aws_lambda_function" "async_handler" {
   filename         = "../dist/async_handler.zip"
   function_name    = "${local.name_prefix}-async-handler"
-  role            = aws_iam_role.lambda_role.arn
-  handler         = "handlers.async_handler.lambda_handler"
+  role             = aws_iam_role.lambda_role.arn
+  handler          = "handlers.async_handler.lambda_handler"
   source_code_hash = data.archive_file.async_handler_zip.output_base64sha256
-  runtime         = "python3.11"
-  timeout         = var.lambda_timeout
-  memory_size     = var.lambda_memory_size
-  
+  runtime          = "python3.11"
+  timeout          = var.lambda_timeout
+  memory_size      = var.lambda_memory_size
+
   environment {
     variables = {
-      DOCUMENTS_BUCKET     = aws_s3_bucket.documents.id
-      JOB_RESULTS_TABLE    = aws_dynamodb_table.job_results.name
-      STEP_FUNCTION_ARN    = aws_sfn_state_machine.sentiment_analysis.arn
-      ENVIRONMENT          = var.environment
-      LOG_LEVEL           = var.log_level
+      DOCUMENTS_BUCKET  = aws_s3_bucket.documents.id
+      JOB_RESULTS_TABLE = aws_dynamodb_table.job_results.name
+      STEP_FUNCTION_ARN = aws_sfn_state_machine.sentiment_analysis.arn
+      ENVIRONMENT       = var.environment
+      LOG_LEVEL         = var.log_level
     }
   }
-  
+
   tracing_config {
     mode = var.enable_xray ? "Active" : "PassThrough"
   }
-  
+
   tags = local.common_tags
 }
 
 resource "aws_lambda_function" "status_handler" {
   filename         = "../dist/status_handler.zip"
   function_name    = "${local.name_prefix}-status-handler"
-  role            = aws_iam_role.lambda_role.arn
-  handler         = "handlers.status_handler.lambda_handler"
+  role             = aws_iam_role.lambda_role.arn
+  handler          = "handlers.status_handler.lambda_handler"
   source_code_hash = data.archive_file.status_handler_zip.output_base64sha256
-  runtime         = "python3.11"
-  timeout         = var.lambda_timeout
-  memory_size     = var.lambda_memory_size
-  
+  runtime          = "python3.11"
+  timeout          = var.lambda_timeout
+  memory_size      = var.lambda_memory_size
+
   environment {
     variables = {
       JOB_RESULTS_TABLE = aws_dynamodb_table.job_results.name
       ENVIRONMENT       = var.environment
-      LOG_LEVEL        = var.log_level
+      LOG_LEVEL         = var.log_level
     }
   }
-  
+
   tracing_config {
     mode = var.enable_xray ? "Active" : "PassThrough"
   }
-  
+
   tags = local.common_tags
 }
 
 resource "aws_lambda_function" "health_handler" {
   filename         = "../dist/health_handler.zip"
   function_name    = "${local.name_prefix}-health-handler"
-  role            = aws_iam_role.lambda_role.arn
-  handler         = "handlers.health_handler.lambda_handler"
+  role             = aws_iam_role.lambda_role.arn
+  handler          = "handlers.health_handler.lambda_handler"
   source_code_hash = data.archive_file.health_handler_zip.output_base64sha256
-  runtime         = "python3.11"
-  timeout         = var.lambda_timeout
-  memory_size     = var.lambda_memory_size
-  
+  runtime          = "python3.11"
+  timeout          = var.lambda_timeout
+  memory_size      = var.lambda_memory_size
+
   environment {
     variables = {
       ENVIRONMENT = var.environment
-      LOG_LEVEL  = var.log_level
+      LOG_LEVEL   = var.log_level
     }
   }
-  
+
   tracing_config {
     mode = var.enable_xray ? "Active" : "PassThrough"
   }
-  
+
   tags = local.common_tags
 }
 
 resource "aws_lambda_function" "process_document" {
   filename         = "../dist/process_document_handler.zip"
   function_name    = "${local.name_prefix}-process-document"
-  role            = aws_iam_role.lambda_role.arn
-  handler         = "handlers.process_document_handler.lambda_handler"
+  role             = aws_iam_role.lambda_role.arn
+  handler          = "handlers.process_document_handler.lambda_handler"
   source_code_hash = data.archive_file.process_document_handler_zip.output_base64sha256
-  runtime         = "python3.11"
-  timeout         = var.lambda_timeout
-  memory_size     = var.lambda_memory_size
-  
+  runtime          = "python3.11"
+  timeout          = var.lambda_timeout
+  memory_size      = var.lambda_memory_size
+
   environment {
     variables = {
       JOB_RESULTS_TABLE = aws_dynamodb_table.job_results.name
       DOCUMENTS_BUCKET  = aws_s3_bucket.documents.id
       ENVIRONMENT       = var.environment
-      LOG_LEVEL        = var.log_level
+      LOG_LEVEL         = var.log_level
     }
   }
-  
+
   tracing_config {
     mode = var.enable_xray ? "Active" : "PassThrough"
   }
-  
+
   tags = local.common_tags
 }
 
 resource "aws_lambda_function" "update_job_status" {
   filename         = "../dist/update_job_status_handler.zip"
   function_name    = "${local.name_prefix}-update-job-status"
-  role            = aws_iam_role.lambda_role.arn
-  handler         = "handlers.update_job_status_handler.lambda_handler"
+  role             = aws_iam_role.lambda_role.arn
+  handler          = "handlers.update_job_status_handler.lambda_handler"
   source_code_hash = data.archive_file.update_job_status_handler_zip.output_base64sha256
-  runtime         = "python3.11"
-  timeout         = var.lambda_timeout
-  memory_size     = var.lambda_memory_size
-  
+  runtime          = "python3.11"
+  timeout          = var.lambda_timeout
+  memory_size      = var.lambda_memory_size
+
   environment {
     variables = {
       JOB_RESULTS_TABLE = aws_dynamodb_table.job_results.name
       ENVIRONMENT       = var.environment
-      LOG_LEVEL        = var.log_level
+      LOG_LEVEL         = var.log_level
     }
   }
-  
+
   tracing_config {
     mode = var.enable_xray ? "Active" : "PassThrough"
   }
-  
+
   tags = local.common_tags
 }
 
@@ -251,34 +251,34 @@ resource "aws_lambda_permission" "api_gateway_health" {
 
 # API Gateway Methods
 resource "aws_api_gateway_method" "sync_post" {
-  rest_api_id   = aws_api_gateway_rest_api.main.id
-  resource_id   = aws_api_gateway_resource.analyze_sync.id
-  http_method   = "POST"
-  authorization = "NONE"
+  rest_api_id      = aws_api_gateway_rest_api.main.id
+  resource_id      = aws_api_gateway_resource.analyze_sync.id
+  http_method      = "POST"
+  authorization    = "NONE"
   api_key_required = var.api_key_required
 }
 
 resource "aws_api_gateway_method" "async_post" {
-  rest_api_id   = aws_api_gateway_rest_api.main.id
-  resource_id   = aws_api_gateway_resource.analyze_async.id
-  http_method   = "POST"
-  authorization = "NONE"
+  rest_api_id      = aws_api_gateway_rest_api.main.id
+  resource_id      = aws_api_gateway_resource.analyze_async.id
+  http_method      = "POST"
+  authorization    = "NONE"
   api_key_required = var.api_key_required
 }
 
 resource "aws_api_gateway_method" "status_get" {
-  rest_api_id   = aws_api_gateway_rest_api.main.id
-  resource_id   = aws_api_gateway_resource.status_job_id.id
-  http_method   = "GET"
-  authorization = "NONE"
+  rest_api_id      = aws_api_gateway_rest_api.main.id
+  resource_id      = aws_api_gateway_resource.status_job_id.id
+  http_method      = "GET"
+  authorization    = "NONE"
   api_key_required = var.api_key_required
 }
 
 resource "aws_api_gateway_method" "health_get" {
-  rest_api_id   = aws_api_gateway_rest_api.main.id
-  resource_id   = aws_api_gateway_resource.health.id
-  http_method   = "GET"
-  authorization = "NONE"
+  rest_api_id      = aws_api_gateway_rest_api.main.id
+  resource_id      = aws_api_gateway_resource.health.id
+  http_method      = "GET"
+  authorization    = "NONE"
   api_key_required = false
 }
 
@@ -289,8 +289,8 @@ resource "aws_api_gateway_integration" "sync_integration" {
   http_method = aws_api_gateway_method.sync_post.http_method
 
   integration_http_method = "POST"
-  type                   = "AWS_PROXY"
-  uri                    = aws_lambda_function.sync_handler.invoke_arn
+  type                    = "AWS_PROXY"
+  uri                     = aws_lambda_function.sync_handler.invoke_arn
 }
 
 resource "aws_api_gateway_integration" "async_integration" {
@@ -299,8 +299,8 @@ resource "aws_api_gateway_integration" "async_integration" {
   http_method = aws_api_gateway_method.async_post.http_method
 
   integration_http_method = "POST"
-  type                   = "AWS_PROXY"
-  uri                    = aws_lambda_function.async_handler.invoke_arn
+  type                    = "AWS_PROXY"
+  uri                     = aws_lambda_function.async_handler.invoke_arn
 }
 
 resource "aws_api_gateway_integration" "status_integration" {
@@ -309,8 +309,8 @@ resource "aws_api_gateway_integration" "status_integration" {
   http_method = aws_api_gateway_method.status_get.http_method
 
   integration_http_method = "POST"
-  type                   = "AWS_PROXY"
-  uri                    = aws_lambda_function.status_handler.invoke_arn
+  type                    = "AWS_PROXY"
+  uri                     = aws_lambda_function.status_handler.invoke_arn
 }
 
 resource "aws_api_gateway_integration" "health_integration" {
@@ -319,8 +319,8 @@ resource "aws_api_gateway_integration" "health_integration" {
   http_method = aws_api_gateway_method.health_get.http_method
 
   integration_http_method = "POST"
-  type                   = "AWS_PROXY"
-  uri                    = aws_lambda_function.health_handler.invoke_arn
+  type                    = "AWS_PROXY"
+  uri                     = aws_lambda_function.health_handler.invoke_arn
 }
 
 # API Gateway Deployment
@@ -342,48 +342,48 @@ resource "aws_api_gateway_deployment" "main" {
 
 # DynamoDB Tables
 resource "aws_dynamodb_table" "sentiment_cache" {
-  name           = "${local.name_prefix}-sentiment-cache"
-  billing_mode   = "PAY_PER_REQUEST"
-  hash_key       = "text_hash"
-  
+  name         = "${local.name_prefix}-sentiment-cache"
+  billing_mode = "PAY_PER_REQUEST"
+  hash_key     = "text_hash"
+
   attribute {
     name = "text_hash"
     type = "S"
   }
-  
+
   ttl {
     attribute_name = "ttl"
     enabled        = true
   }
-  
+
   server_side_encryption {
     enabled = true
   }
-  
+
   tags = local.common_tags
 }
 
 resource "aws_dynamodb_table" "job_results" {
-  name           = "${local.name_prefix}-job-results"
-  billing_mode   = "PAY_PER_REQUEST"
-  hash_key       = "job_id"
-  
+  name         = "${local.name_prefix}-job-results"
+  billing_mode = "PAY_PER_REQUEST"
+  hash_key     = "job_id"
+
   attribute {
     name = "job_id"
     type = "S"
   }
-  
+
   server_side_encryption {
     enabled = true
   }
-  
+
   tags = local.common_tags
 }
 
 # S3 Bucket
 resource "aws_s3_bucket" "documents" {
   bucket = "${local.name_prefix}-documents-${data.aws_caller_identity.current.account_id}"
-  
+
   tags = local.common_tags
 }
 
@@ -396,7 +396,7 @@ resource "aws_s3_bucket_versioning" "documents" {
 
 resource "aws_s3_bucket_encryption" "documents" {
   bucket = aws_s3_bucket.documents.id
-  
+
   server_side_encryption_configuration {
     rule {
       apply_server_side_encryption_by_default {
@@ -408,25 +408,25 @@ resource "aws_s3_bucket_encryption" "documents" {
 
 resource "aws_s3_bucket_lifecycle_configuration" "documents" {
   bucket = aws_s3_bucket.documents.id
-  
+
   rule {
     id     = "delete_old_versions"
     status = "Enabled"
-    
+
     noncurrent_version_expiration {
       noncurrent_days = 30
     }
   }
-  
+
   rule {
     id     = "transition_to_ia"
     status = "Enabled"
-    
+
     transition {
       days          = 30
       storage_class = "STANDARD_IA"
     }
-    
+
     transition {
       days          = 90
       storage_class = "GLACIER"
@@ -436,7 +436,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "documents" {
 
 resource "aws_s3_bucket_public_access_block" "documents" {
   bucket = aws_s3_bucket.documents.id
-  
+
   block_public_acls       = true
   block_public_policy     = true
   ignore_public_acls      = true
@@ -447,7 +447,7 @@ resource "aws_s3_bucket_public_access_block" "documents" {
 resource "aws_sfn_state_machine" "sentiment_analysis" {
   name     = "${local.name_prefix}-sentiment-analysis"
   role_arn = aws_iam_role.step_function_role.arn
-  
+
   definition = jsonencode({
     Comment = "AuraStream Sentiment Analysis Workflow"
     StartAt = "ProcessDocument"
@@ -484,7 +484,7 @@ resource "aws_sfn_state_machine" "sentiment_analysis" {
       }
     }
   })
-  
+
   tags = local.common_tags
 }
 
@@ -492,7 +492,7 @@ resource "aws_sfn_state_machine" "sentiment_analysis" {
 resource "aws_sqs_queue" "dead_letter_queue" {
   name                      = "${local.name_prefix}-dlq"
   message_retention_seconds = 1209600 # 14 days
-  
+
   tags = local.common_tags
 }
 
@@ -506,20 +506,20 @@ resource "aws_sqs_queue" "processing_queue" {
     deadLetterTargetArn = aws_sqs_queue.dead_letter_queue.arn
     maxReceiveCount     = 3
   })
-  
+
   tags = local.common_tags
 }
 
 # SNS Topics
 resource "aws_sns_topic" "alerts" {
   name = "${local.name_prefix}-alerts"
-  
+
   tags = local.common_tags
 }
 
 resource "aws_sns_topic" "notifications" {
   name = "${local.name_prefix}-notifications"
-  
+
   tags = local.common_tags
 }
 
@@ -540,10 +540,10 @@ resource "aws_cloudwatch_log_group" "lambda_logs" {
     aws_lambda_function.process_document.function_name,
     aws_lambda_function.update_job_status.function_name
   ])
-  
+
   name              = "/aws/lambda/${each.key}"
   retention_in_days = var.log_retention_days
-  
+
   tags = local.common_tags
 }
 

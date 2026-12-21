@@ -56,11 +56,11 @@ output "step_function_name" {
 output "lambda_function_arns" {
   description = "Lambda function ARNs"
   value = {
-    sync_handler   = aws_lambda_function.sync_handler.arn
-    async_handler  = aws_lambda_function.async_handler.arn
-    status_handler = aws_lambda_function.status_handler.arn
-    health_handler = aws_lambda_function.health_handler.arn
-    process_document = aws_lambda_function.process_document.arn
+    sync_handler      = aws_lambda_function.sync_handler.arn
+    async_handler     = aws_lambda_function.async_handler.arn
+    status_handler    = aws_lambda_function.status_handler.arn
+    health_handler    = aws_lambda_function.health_handler.arn
+    process_document  = aws_lambda_function.process_document.arn
     update_job_status = aws_lambda_function.update_job_status.arn
   }
 }
@@ -68,11 +68,11 @@ output "lambda_function_arns" {
 output "lambda_function_names" {
   description = "Lambda function names"
   value = {
-    sync_handler   = aws_lambda_function.sync_handler.function_name
-    async_handler  = aws_lambda_function.async_handler.function_name
-    status_handler = aws_lambda_function.status_handler.function_name
-    health_handler = aws_lambda_function.health_handler.function_name
-    process_document = aws_lambda_function.process_document.function_name
+    sync_handler      = aws_lambda_function.sync_handler.function_name
+    async_handler     = aws_lambda_function.async_handler.function_name
+    status_handler    = aws_lambda_function.status_handler.function_name
+    health_handler    = aws_lambda_function.health_handler.function_name
+    process_document  = aws_lambda_function.process_document.function_name
     update_job_status = aws_lambda_function.update_job_status.function_name
   }
 }
@@ -104,9 +104,9 @@ output "iam_role_arns" {
 output "environment_info" {
   description = "Environment information"
   value = {
-    environment = var.environment
-    region      = var.aws_region
-    account_id  = data.aws_caller_identity.current.account_id
+    environment     = var.environment
+    region          = var.aws_region
+    account_id      = data.aws_caller_identity.current.account_id
     deployment_time = timestamp()
   }
 }
@@ -114,19 +114,19 @@ output "environment_info" {
 output "cost_monitoring" {
   description = "Cost monitoring information"
   value = {
-    budget_name = aws_budgets_budget.main.name
+    budget_name  = aws_budgets_budget.main.name
     budget_limit = aws_budgets_budget.main.limit_amount
-    alert_email = var.alert_email
+    alert_email  = var.alert_email
   }
 }
 
 output "security_info" {
   description = "Security configuration information"
   value = {
-    encryption_enabled = true
-    api_key_required = var.api_key_required
-    xray_enabled = var.enable_xray
-    monitoring_enabled = var.enable_monitoring
+    encryption_enabled          = true
+    api_key_required            = var.api_key_required
+    xray_enabled                = var.enable_xray
+    monitoring_enabled          = var.enable_monitoring
     security_monitoring_enabled = var.enable_security_monitoring
   }
 }

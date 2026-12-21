@@ -1,8 +1,8 @@
 # CloudWatch Dashboard
 resource "aws_cloudwatch_dashboard" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count          = var.enable_monitoring ? 1 : 0
   dashboard_name = "${local.name_prefix}-dashboard"
-  
+
   dashboard_body = jsonencode({
     widgets = [
       {
@@ -11,7 +11,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         y      = 0
         width  = 12
         height = 6
-        
+
         properties = {
           metrics = [
             ["AWS/Lambda", "Invocations", "FunctionName", aws_lambda_function.sync_handler.function_name],
@@ -32,7 +32,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         y      = 6
         width  = 12
         height = 6
-        
+
         properties = {
           metrics = [
             ["AWS/Lambda", "Invocations", "FunctionName", aws_lambda_function.async_handler.function_name],
@@ -53,7 +53,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         y      = 12
         width  = 12
         height = 6
-        
+
         properties = {
           metrics = [
             ["AWS/DynamoDB", "ConsumedReadCapacityUnits", "TableName", aws_dynamodb_table.sentiment_cache.name],
@@ -73,7 +73,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         y      = 18
         width  = 12
         height = 6
-        
+
         properties = {
           metrics = [
             ["AWS/DynamoDB", "ConsumedReadCapacityUnits", "TableName", aws_dynamodb_table.job_results.name],
@@ -93,7 +93,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         y      = 24
         width  = 12
         height = 6
-        
+
         properties = {
           metrics = [
             ["AWS/S3", "BucketSizeBytes", "BucketName", aws_s3_bucket.documents.id, "StorageType", "StandardStorage"],
@@ -112,7 +112,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         y      = 30
         width  = 12
         height = 6
-        
+
         properties = {
           metrics = [
             ["AWS/States", "ExecutionsStarted", "StateMachineArn", aws_sfn_state_machine.sentiment_analysis.arn],
@@ -133,7 +133,7 @@ resource "aws_cloudwatch_dashboard" "main" {
 
 # CloudWatch Alarms
 resource "aws_cloudwatch_metric_alarm" "lambda_errors" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   alarm_name          = "${local.name_prefix}-lambda-errors"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "2"
@@ -143,18 +143,18 @@ resource "aws_cloudwatch_metric_alarm" "lambda_errors" {
   statistic           = "Sum"
   threshold           = "5"
   alarm_description   = "This metric monitors lambda errors"
-  
+
   dimensions = {
     FunctionName = aws_lambda_function.sync_handler.function_name
   }
-  
+
   alarm_actions = [aws_sns_topic.alerts.arn]
-  
+
   tags = local.common_tags
 }
 
 resource "aws_cloudwatch_metric_alarm" "lambda_duration" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   alarm_name          = "${local.name_prefix}-lambda-duration"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "2"
@@ -164,18 +164,18 @@ resource "aws_cloudwatch_metric_alarm" "lambda_duration" {
   statistic           = "Average"
   threshold           = "5000"
   alarm_description   = "This metric monitors lambda duration"
-  
+
   dimensions = {
     FunctionName = aws_lambda_function.sync_handler.function_name
   }
-  
+
   alarm_actions = [aws_sns_topic.alerts.arn]
-  
+
   tags = local.common_tags
 }
 
 resource "aws_cloudwatch_metric_alarm" "lambda_throttles" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   alarm_name          = "${local.name_prefix}-lambda-throttles"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "2"
@@ -185,18 +185,18 @@ resource "aws_cloudwatch_metric_alarm" "lambda_throttles" {
   statistic           = "Sum"
   threshold           = "10"
   alarm_description   = "This metric monitors lambda throttles"
-  
+
   dimensions = {
     FunctionName = aws_lambda_function.sync_handler.function_name
   }
-  
+
   alarm_actions = [aws_sns_topic.alerts.arn]
-  
+
   tags = local.common_tags
 }
 
 resource "aws_cloudwatch_metric_alarm" "dynamodb_throttles" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   alarm_name          = "${local.name_prefix}-dynamodb-throttles"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "2"
@@ -206,18 +206,18 @@ resource "aws_cloudwatch_metric_alarm" "dynamodb_throttles" {
   statistic           = "Sum"
   threshold           = "5"
   alarm_description   = "This metric monitors DynamoDB throttles"
-  
+
   dimensions = {
     TableName = aws_dynamodb_table.sentiment_cache.name
   }
-  
+
   alarm_actions = [aws_sns_topic.alerts.arn]
-  
+
   tags = local.common_tags
 }
 
 resource "aws_cloudwatch_metric_alarm" "step_functions_failures" {
-  count = var.enable_monitoring ? 1 : 0
+  count               = var.enable_monitoring ? 1 : 0
   alarm_name          = "${local.name_prefix}-step-functions-failures"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "2"
@@ -227,13 +227,13 @@ resource "aws_cloudwatch_metric_alarm" "step_functions_failures" {
   statistic           = "Sum"
   threshold           = "3"
   alarm_description   = "This metric monitors Step Functions failures"
-  
+
   dimensions = {
     StateMachineArn = aws_sfn_state_machine.sentiment_analysis.arn
   }
-  
+
   alarm_actions = [aws_sns_topic.alerts.arn]
-  
+
   tags = local.common_tags
 }
 
@@ -254,42 +254,42 @@ resource "aws_cost_allocation_tags" "main" {
 
 # Budget alerts
 resource "aws_budgets_budget" "main" {
-  count = var.enable_cost_optimization ? 1 : 0
+  count        = var.enable_cost_optimization ? 1 : 0
   name         = "${local.name_prefix}-budget"
   budget_type  = "COST"
   limit_amount = var.monthly_budget_limit
   limit_unit   = "USD"
   time_unit    = "MONTHLY"
-  
+
   cost_filters = {
     Tag = [
       "Project$AuraStream",
       "Environment$${var.environment}"
     ]
   }
-  
+
   notification {
     comparison_operator        = "GREATER_THAN"
-    threshold                 = 80
-    threshold_type            = "PERCENTAGE"
-    notification_type         = "ACTUAL"
+    threshold                  = 80
+    threshold_type             = "PERCENTAGE"
+    notification_type          = "ACTUAL"
     subscriber_email_addresses = [var.alert_email]
   }
-  
+
   notification {
     comparison_operator        = "GREATER_THAN"
-    threshold                 = 100
-    threshold_type            = "PERCENTAGE"
-    notification_type         = "FORECASTED"
+    threshold                  = 100
+    threshold_type             = "PERCENTAGE"
+    notification_type          = "FORECASTED"
     subscriber_email_addresses = [var.alert_email]
   }
-  
+
   tags = local.common_tags
 }
 
 # Custom metrics for business monitoring
 resource "aws_cloudwatch_log_metric_filter" "sentiment_analysis_count" {
-  count = var.enable_monitoring ? 1 : 0
+  count          = var.enable_monitoring ? 1 : 0
   name           = "${local.name_prefix}-sentiment-analysis-count"
   log_group_name = aws_cloudwatch_log_group.lambda_logs[aws_lambda_function.sync_handler.function_name].name
   pattern        = "[timestamp, request_id, level, message=\"Successfully processed request\"]"
@@ -302,7 +302,7 @@ resource "aws_cloudwatch_log_metric_filter" "sentiment_analysis_count" {
 }
 
 resource "aws_cloudwatch_log_metric_filter" "cache_hit_count" {
-  count = var.enable_monitoring ? 1 : 0
+  count          = var.enable_monitoring ? 1 : 0
   name           = "${local.name_prefix}-cache-hit-count"
   log_group_name = aws_cloudwatch_log_group.lambda_logs[aws_lambda_function.sync_handler.function_name].name
   pattern        = "[timestamp, request_id, level, message=\"Cache hit for request\"]"
@@ -315,7 +315,7 @@ resource "aws_cloudwatch_log_metric_filter" "cache_hit_count" {
 }
 
 resource "aws_cloudwatch_log_metric_filter" "pii_detection_count" {
-  count = var.enable_monitoring ? 1 : 0
+  count          = var.enable_monitoring ? 1 : 0
   name           = "${local.name_prefix}-pii-detection-count"
   log_group_name = aws_cloudwatch_log_group.lambda_logs[aws_lambda_function.sync_handler.function_name].name
   pattern        = "[timestamp, request_id, level, message=\"PII detected in request\"]"
@@ -329,16 +329,16 @@ resource "aws_cloudwatch_log_metric_filter" "pii_detection_count" {
 
 # API Gateway CloudWatch Log Group
 resource "aws_cloudwatch_log_group" "api_gateway" {
-  count = var.enable_monitoring ? 1 : 0
+  count             = var.enable_monitoring ? 1 : 0
   name              = "/aws/apigateway/${aws_api_gateway_rest_api.main.name}"
   retention_in_days = var.log_retention_days
-  
+
   tags = local.common_tags
 }
 
 # API Gateway Stage with CloudWatch logging
 resource "aws_api_gateway_stage" "main" {
-  count = var.enable_monitoring ? 1 : 0
+  count         = var.enable_monitoring ? 1 : 0
   deployment_id = aws_api_gateway_deployment.main.id
   rest_api_id   = aws_api_gateway_rest_api.main.id
   stage_name    = var.environment
