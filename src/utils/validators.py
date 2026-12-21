@@ -92,7 +92,7 @@ class InputValidator:
         }
 
     @classmethod
-    def validate_api_key(cls, api_key: str) -> bool:
+    def validate_api_key(cls, api_key: object) -> bool:
         """
         Validate API key format.
 
@@ -112,7 +112,7 @@ class InputValidator:
         return True
 
     @classmethod
-    def validate_language_code(cls, language_code: str) -> bool:
+    def validate_language_code(cls, language_code: object) -> bool:
         """
         Validate language code format.
 
@@ -132,7 +132,7 @@ class InputValidator:
         return True
 
     @classmethod
-    def validate_job_id(cls, job_id: str) -> bool:
+    def validate_job_id(cls, job_id: object) -> bool:
         """
         Validate job ID format.
 
